@@ -1,0 +1,26 @@
+/* static/css/styles.css */
+
+.CodeMirror {
+    height: 100% !important;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 14px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e1e2e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #313244;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #45475a;
+}

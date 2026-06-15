@@ -7,8 +7,8 @@ from core.workspace import VIRTUAL_FILES
 from core.runner import execute_workspace_code
 
 editor_bp = Blueprint('editor', __name__)
-
 client = genai.Client()
+gemini_model = 'gemini-3-flash-preview'
 
 @editor_bp.route("/")
 def index():
@@ -226,7 +226,7 @@ User Query: {user_message}
 
     try:
         response = client.models.generate_content(
-            model='gemini-3-flash-preview',
+            model=gemini_model,
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,

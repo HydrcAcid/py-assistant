@@ -4,44 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Py Assistant</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- CodeMirror CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        .CodeMirror {
-            height: 100% !important;
-            font-family: 'Fira Code', 'Courier New', Courier, monospace;
-            font-size: 14px;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1e1e2e;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #313244;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #45475a;
-        }
-    </style>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body class="bg-[#11121d] text-gray-200 h-full flex flex-col overflow-hidden font-sans">
 
-    <!-- Header / Navbar -->
     <header class="bg-[#1e1e2e] border-b border-[#2d2e3f] px-6 py-3 flex items-center justify-between shadow-lg">
         <div class="flex items-center space-x-3">
             <div class="bg-yellow-500 text-slate-900 p-2 rounded-lg flex items-center justify-center">
@@ -54,7 +31,6 @@
             </div>
         </div>
 
-        <!-- Controls -->
         <div class="flex items-center space-x-3">
             <div class="flex items-center space-x-2">
                 <label for="theme-selector" class="text-xs text-gray-400 hidden sm:inline">Theme:</label>
@@ -72,13 +48,10 @@
         </div>
     </header>
 
-    <!-- Main Workspace -->
     <div class="flex-1 flex overflow-hidden">
-        
-        <!-- Sidebar - Tree File & Folder Manager -->
+
         <aside class="w-64 bg-[#181825] border-r border-[#2d2e3f] flex flex-col hidden sm:flex">
             <div class="p-4 border-b border-[#2d2e3f] flex justify-between items-center">
-                <span class="text-xs font-semibold text-gray-400 tracking-wider uppercase">Workspace Explorer</span>
                 <div class="flex items-center space-x-1.5">
                     <button id="new-file-btn" class="text-gray-400 hover:text-white transition p-1 hover:bg-[#2d2e3f] rounded" title="Create New Virtual File">
                         <i data-lucide="file-plus" class="w-4 h-4"></i>
@@ -95,28 +68,18 @@
                     <button id="download-workspace-btn" class="text-gray-400 hover:text-white transition p-1 hover:bg-[#2d2e3f] rounded" title="Download Workspace Folder">
                         <i data-lucide="folder-down" class="w-4 h-4"></i>
                     </button>
-                    <!-- Hidden File Input for Workspace Uploading -->
                     <input type="file" id="local-file-uploader" class="hidden" multiple>
-                    <!-- Hidden Directory Input for importing folder -->
                     <input type="file" id="workspace-folder-uploader" class="hidden" webkitdirectory directory multiple>
                 </div>
             </div>
-            
-            <!-- Dynamic collapsible Directory Tree view list -->
+
             <div id="file-tree" class="flex-1 overflow-y-auto p-3 space-y-1 transition-all duration-200">
-                <!-- Dynamically populated files and directories -->
-            </div>
+                </div>
         </aside>
 
-        <!-- Editor & Terminal Columns -->
         <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
-            
-            <!-- Left/Center Side: Code Editor Workspace & Bottom Console Panel -->
             <div class="flex-1 flex flex-col h-2/3 md:h-full overflow-hidden">
-                
-                <!-- TOP PORTION: Code Editor Workspace -->
                 <div class="flex-1 flex flex-col min-h-0">
-                    <!-- Active file tab indicator bar -->
                     <div class="bg-[#181825] border-b border-[#2d2e3f] px-4 py-2 flex items-center justify-between text-xs text-gray-400">
                         <div class="flex items-center space-x-2">
                             <i data-lucide="file-code" class="w-4 h-4 text-blue-400"></i>
@@ -135,13 +98,11 @@
                         </div>
                     </div>
 
-                    <!-- CodeMirror Editor container -->
                     <div class="flex-1 relative overflow-hidden">
                         <textarea id="editor-textarea"></textarea>
                     </div>
                 </div>
 
-                <!-- BOTTOM PORTION: Execution Console Panel -->
                 <div class="h-64 bg-[#0c0d16] border-t border-[#2d2e3f] flex flex-col min-h-0">
                     <div id="diff-action-banner" class="hidden z-10 bg-purple-950/90 backdrop-blur-sm border-b border-purple-500/30 px-4 py-2 flex items-center justify-between text-xs animate-fade-in shadow-md">
                         <div class="flex items-center space-x-2 text-purple-200">
@@ -158,7 +119,6 @@
                         </div>
                     </div>
 
-                    <!-- Console Top Panel -->
                     <div class="bg-[#181825] border-b border-[#2d2e3f] px-4 py-2 flex items-center justify-between">
                         <div class="flex items-center space-x-2 text-xs font-semibold text-gray-400 tracking-wider uppercase">
                             <i data-lucide="terminal" class="w-4 h-4 text-emerald-400"></i>
@@ -172,12 +132,10 @@
                         </div>
                     </div>
 
-                    <!-- Terminal Content Box -->
                     <div id="terminal-output" class="flex-1 p-4 font-mono text-sm overflow-y-auto space-y-2 bg-[#0a0a10]">
                         <div class="text-gray-500 italic">Console initialized. Write code and press "Run Project" above.</div>
                     </div>
                 </div>
-
             </div>
 
             <div class="w-full md:w-[320px] bg-[#141521] border-l border-[#2d2e3f] flex flex-col h-1/3 md:h-full shrink-0">
@@ -201,40 +159,26 @@
                             placeholder="e.g., 'Use binary search', 'Handle ValueError exceptions'..."
                             class="w-full bg-[#191b2a] border border-[#3e3f52] rounded p-1.5 text-[11px] text-gray-200 placeholder-gray-500 focus:outline-none focus:border-purple-500 resize-none"></textarea>
                         <div class="flex justify-end gap-1.5">
-                            <button onclick="cancelImplementationAction()"
-                                class="px-2 py-1 text-[10px] text-gray-400 hover:text-white bg-[#222438] rounded border border-[#2d2e3f] transition">
-                                Cancel
-                            </button>
-                            <button onclick="submitImplementationAction()"
-                                class="px-2 py-1 text-[10px] text-slate-900 bg-purple-400 hover:bg-purple-300 rounded font-medium transition">
-                                Confirm
-                            </button>
+                            <button onclick="cancelImplementationAction()" class="px-2 py-1 text-[10px] text-gray-400 hover:text-white bg-[#222438] rounded border border-[#2d2e3f] transition">Cancel</button>
+                            <button onclick="submitImplementationAction()" class="px-2 py-1 text-[10px] text-slate-900 bg-purple-400 hover:bg-purple-300 rounded font-medium transition">Confirm</button>
                         </div>
                     </div>
-                    <button id="tests-main-btn" onclick="triggerTestsAction()"
-                        class="w-full text-left text-[11px] text-gray-300 hover:text-white bg-[#222438] hover:bg-[#2b2d4a] border border-[#2d2e3f] rounded px-2.5 py-1.5 transition flex items-center space-x-2">
+
+                    <button id="tests-main-btn" onclick="triggerTestsAction()" class="w-full text-left text-[11px] text-gray-300 hover:text-white bg-[#222438] hover:bg-[#2b2d4a] border border-[#2d2e3f] rounded px-2.5 py-1.5 transition flex items-center space-x-2">
                         <i data-lucide="test-tube" class="w-3.5 h-3.5 text-emerald-400"></i>
                         <span>Generate tests</span>
                     </button>
 
                     <div id="tests-inline-box" class="hidden flex-col gap-2 p-2 bg-[#141521] border border-[#2d2e3f] rounded mt-1 shadow-inner">
                         <label class="text-[10px] text-gray-400 px-0.5">Test File Destination Name:</label>
-                        <input type="text" id="tests-filename-input"
-                            placeholder="e.g., main_tests.py"
-                            class="w-full bg-[#191b2a] border border-[#3e3f52] rounded p-1.5 text-[11px] text-gray-200 focus:outline-none focus:border-purple-500 font-mono">
+                        <input type="text" id="tests-filename-input" placeholder="e.g., main_tests.py" class="w-full bg-[#191b2a] border border-[#3e3f52] rounded p-1.5 text-[11px] text-gray-200 focus:outline-none focus:border-purple-500 font-mono">
                         <div class="flex justify-end gap-1.5">
-                            <button onclick="cancelTestsAction()"
-                                class="px-2 py-1 text-[10px] text-gray-400 hover:text-white bg-[#222438] rounded border border-[#2d2e3f] transition">
-                                Cancel
-                            </button>
-                            <button onclick="submitTestsAction()"
-                                class="px-2 py-1 text-[10px] text-slate-900 bg-purple-400 hover:bg-purple-300 rounded font-medium transition">
-                                Confirm
-                            </button>
+                            <button onclick="cancelTestsAction()" class="px-2 py-1 text-[10px] text-gray-400 hover:text-white bg-[#222438] rounded border border-[#2d2e3f] transition">Cancel</button>
+                            <button onclick="submitTestsAction()" class="px-2 py-1 text-[10px] text-slate-900 bg-purple-400 hover:bg-purple-300 rounded font-medium transition">Confirm</button>
                         </div>
                     </div>
-                    <button onclick="triggerQuickAction('Perform a thorough code review. Look for performance bottlenecks and structural edge-case bugs')"
-                            class="w-full text-left text-[11px] text-gray-300 hover:text-white bg-[#222438] hover:bg-[#2b2d4a] border border-[#2d2e3f] rounded px-2.5 py-1.5 transition flex items-center space-x-2">
+
+                    <button onclick="triggerQuickAction('Perform a thorough code review. Look for performance bottlenecks and structural edge-case bugs')" class="w-full text-left text-[11px] text-gray-300 hover:text-white bg-[#222438] hover:bg-[#2b2d4a] border border-[#2d2e3f] rounded px-2.5 py-1.5 transition flex items-center space-x-2">
                         <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-400"></i>
                         <span>Code review</span>
                     </button>
@@ -248,11 +192,7 @@
 
                 <div class="p-4 border-t border-[#2d2e3f] bg-[#191b2a]">
                     <div class="relative flex items-end bg-[#141521] border border-[#2d2e3f] rounded-md min-h-[40px] focus-within:border-purple-500 focus-within:ring-1 focus-within:ring-purple-500/20 transition">
-                        <textarea id="chat-input"
-                                  rows="1"
-                                  placeholder="Ask Gemini to edit or explain..."
-                                  class="w-full bg-transparent border-0 resize-none pl-3 pr-10 py-2.5 text-xs text-gray-200 placeholder-gray-500 focus:outline-none max-h-32 scrollbar-thin overflow-y-auto min-h-[38px]"></textarea>
-
+                        <textarea id="chat-input" rows="1" placeholder="Ask Gemini to edit or explain..." class="w-full bg-transparent border-0 resize-none pl-3 pr-10 py-2.5 text-xs text-gray-200 placeholder-gray-500 focus:outline-none max-h-32 scrollbar-thin overflow-y-auto min-h-[38px]"></textarea>
                         <button id="send-chat-btn" class="absolute right-2 bottom-1.5 p-1.5 rounded-md text-gray-400 hover:text-purple-400 hover:bg-[#222438] transition">
                             <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         </button>
@@ -261,1136 +201,50 @@
                         Press <kbd class="bg-[#141521] px-1 rounded border border-[#2d2e3f]">Enter</kbd> to send, <kbd class="bg-[#141521] px-1 rounded border border-[#2d2e3f]">Shift+Enter</kbd> for line break
                     </div>
                 </div>
-
-</div>
-
+            </div>
         </main>
     </div>
 
-    <!-- Modal for Creating Virtual File -->
     <div id="new-file-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50">
         <div class="bg-[#1e1e2e] border border-[#3e3f52] p-6 rounded-lg w-96 shadow-2xl">
-            <h3 class="text-lg font-semibold mb-4 flex items-center text-white">
-                <i data-lucide="file-plus" class="w-5 h-5 mr-2 text-yellow-500"></i>
-                Create Virtual File
-            </h3>
+            <h3 class="text-lg font-semibold mb-4 flex items-center text-white"><i data-lucide="file-plus" class="w-5 h-5 mr-2 text-yellow-500"></i>Create Virtual File</h3>
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs text-gray-400 mb-1">Parent Path / Destination</label>
-                    <input type="text" id="file-parent-path" placeholder="(Root folder)" class="w-full bg-[#11121d] border border-[#3e3f52] rounded px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-yellow-500" readonly>
+                    <input type="text" id="file-parent-path" placeholder="(Root folder)" class="w-full bg-[#11121d] border border-[#3e3f52] rounded px-3 py-2 text-white text-sm focus:outline-none" readonly>
                 </div>
                 <div>
                     <label class="block text-xs text-gray-400 mb-1">File Name (with extension)</label>
                     <input type="text" id="new-filename-input" placeholder="example.py" class="w-full bg-[#11121d] border border-[#3e3f52] rounded px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-yellow-500">
                 </div>
                 <div class="flex justify-end space-x-3">
-                    <button id="file-modal-cancel" class="px-4 py-1.5 text-xs text-gray-400 hover:text-white bg-[#2d2e3f] hover:bg-[#3e3f52] rounded transition">Cancel</button>
-                    <button id="file-modal-create" class="px-4 py-1.5 text-xs text-slate-900 bg-yellow-500 hover:bg-yellow-400 rounded font-semibold transition">Create</button>
+                    <button id="file-modal-cancel" class="px-4 py-1.5 text-xs text-gray-400 hover:text-white bg-[#2d2e3f] rounded transition">Cancel</button>
+                    <button id="file-modal-create" class="px-4 py-1.5 text-xs text-slate-900 bg-yellow-500 rounded font-semibold transition">Create</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal for Creating Folder -->
     <div id="new-folder-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50">
         <div class="bg-[#1e1e2e] border border-[#3e3f52] p-6 rounded-lg w-96 shadow-2xl">
-            <h3 class="text-lg font-semibold mb-4 flex items-center text-white">
-                <i data-lucide="folder-plus" class="w-5 h-5 mr-2 text-yellow-500"></i>
-                Create Virtual Folder
-            </h3>
+            <h3 class="text-lg font-semibold mb-4 flex items-center text-white"><i data-lucide="folder-plus" class="w-5 h-5 mr-2 text-yellow-500"></i>Create Virtual Folder</h3>
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs text-gray-400 mb-1">Folder Name / Path</label>
                     <input type="text" id="new-folder-input" placeholder="src/components" class="w-full bg-[#11121d] border border-[#3e3f52] rounded px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-yellow-500">
                 </div>
                 <div class="flex justify-end space-x-3">
-                    <button id="folder-modal-cancel" class="px-4 py-1.5 text-xs text-gray-400 hover:text-white bg-[#2d2e3f] hover:bg-[#3e3f52] rounded transition">Cancel</button>
-                    <button id="folder-modal-create" class="px-4 py-1.5 text-xs text-slate-900 bg-yellow-500 hover:bg-yellow-400 rounded font-semibold transition">Create Folder</button>
+                    <button id="folder-modal-cancel" class="px-4 py-1.5 text-xs text-gray-400 hover:text-white bg-[#2d2e3f] rounded transition">Cancel</button>
+                    <button id="folder-modal-create" class="px-4 py-1.5 text-xs text-slate-900 bg-yellow-500 rounded font-semibold transition">Create Folder</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Script Configuration -->
     <script>
-        // Init Lucide Icons
-        lucide.createIcons();
-
-        // Application State
-        let files = {{ virtual_files | tojson | safe }};
-        let activeFile = 'main.py';
-        let codeEditor;
-        let expandedFolders = {};
-        let previousCodeBackup = '';
-        let pendingAIResponseCode = null;
-
-        // editor-textarea
-
-        // Initialize CodeMirror Editor
-        const editorElement = document.getElementById('editor-textarea');
-        codeEditor = CodeMirror.fromTextArea(editorElement, {
-            lineNumbers: true,
-            theme: 'dracula',
-            mode: 'python',
-            indentUnit: 4,
-            tabSize: 4,
-            lineWrapping: true,
-            matchBrackets: true,
-            autoCloseBrackets: true,
-        });
-
-        const chatInput = document.getElementById('chat-input');
-        const sendChatBtn = document.getElementById('send-chat-btn');
-
-        if (sendChatBtn && chatInput) {
-            sendChatBtn.addEventListener('click', sendChatMessage);
-            chatInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    if (e.shiftKey) {
-
-                    } else {
-                        e.preventDefault();
-                        sendChatMessage();
-                        chatInput.style.height = 'auto';
-                    }
-                }
-            });
-        }
-
-        function sendChatMessage() {
-            const chatInput = document.getElementById('chat-input');
-            const chatMessages = document.getElementById('chat-messages');
-            const aiStatus = document.getElementById('ai-status');
-
-            const message = chatInput.value.trim();
-            if (!message) return;
-
-            // Append user's chat bubble
-            appendChatBubble('User', message, 'bg-slate-800 border border-slate-700 ml-4 self-end text-right');
-            chatInput.value = '';
-
-            // Update Status UI element indicators
-            aiStatus.textContent = 'Thinking...';
-            aiStatus.className = 'text-[10px] text-purple-400 animate-pulse';
-
-            // Safe lookup tracking current context buffer
-            const activeCode = codeEditor ? codeEditor.getValue() : '';
-
-            fetch('/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    message: message,
-                    active_file: activeFile,
-                    file_content: activeCode
-                })
-            })
-            .then(res => res.json())
-            .then(resData => {
-                aiStatus.textContent = 'Ready';
-                aiStatus.className = 'text-[10px] text-gray-500';
-
-                if (resData.success) {
-                    const aiResponse = resData.data;
-
-                    // Append Gemini text response bubble
-                    appendChatBubble('Gemini', aiResponse.reply, 'bg-purple-950/40 border border-purple-900/50 mr-4 text-left');
-
-                    // MODIFIED: Hot-patch active editor view locally with prompt options
-                    if (aiResponse.code_updated_successfully && aiResponse.updated_code) {
-                        // CHECKPOINT: See if this was a generated test redirect instruction
-                        if (window.__pendingTestTargetFile) {
-                            const targetFile = window.__pendingTestTargetFile;
-                            window.__pendingTestTargetFile = null; // Reset right away
-
-                            // 1. Commit the generated code directly to your local file dictionary cache
-                            files[targetFile] = aiResponse.updated_code;
-
-                            // 2. Persist it onto the server filesystem container automatically via /save
-                            fetch('/save', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ filename: targetFile, code: aiResponse.updated_code })
-                            });
-
-                            // 3. Hot-swap workspace view frame focus context to your newly minted file target
-                            loadFile(targetFile);
-
-                            appendTerminalLog('System', `✨ Automatically created new test file: "${targetFile}" with generated test suites.`, 'text-emerald-400');
-                        } else {
-                            // --- Keep original behavior for normal inline implementation alterations ---
-                            previousCodeBackup = codeEditor.getValue();
-                            pendingAIResponseCode = aiResponse.updated_code;
-
-                            codeEditor.setValue(aiResponse.updated_code);
-
-                            const diffBanner = document.getElementById('diff-action-banner');
-                            if (diffBanner) {
-                                diffBanner.classList.remove('hidden');
-                                diffBanner.classList.add('flex');
-                            }
-
-                            appendTerminalLog('System', `✨ Previewing adjustments for "${activeFile}". Please accept or revert.`, 'text-purple-400');
-                        }
-                    }
-                } else {
-                    appendChatBubble('System Error', resData.error, 'bg-red-950/40 border border-red-900 text-red-400 text-xs');
-                }
-            })
-        }
-
-        function appendChatBubble(sender, text, classes) {
-            const chatMessages = document.getElementById('chat-messages');
-            if (!chatMessages) return;
-
-            const bubbleWrapper = document.createElement('div');
-            bubbleWrapper.className = `flex flex-col space-y-1 ${sender === 'User' ? 'items-end' : 'items-start'}`;
-
-            const label = document.createElement('span');
-            label.className = 'text-[10px] text-gray-500 font-mono px-1';
-            label.textContent = sender;
-
-            const bubble = document.createElement('div');
-            bubble.className = `p-2.5 rounded-lg text-xs leading-relaxed max-w-full break-words whitespace-pre-wrap ${classes}`;
-            bubble.textContent = text;
-
-            bubbleWrapper.appendChild(label);
-            bubbleWrapper.appendChild(bubble);
-            chatMessages.appendChild(bubbleWrapper);
-
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function triggerQuickAction(actionPrompt) {
-            const chatInput = document.getElementById('chat-input');
-            if (!chatInput) return;
-
-            // Inject preset payload string context into the window input frame
-            chatInput.value = actionPrompt;
-
-            // Trigger auto-grow structural sizing update
-            chatInput.style.height = 'auto';
-            chatInput.style.height = (chatInput.scrollHeight) + 'px';
-
-            // Send it off to the AI context pipeline
-            sendChatMessage();
-        }
-
-        function triggerImplementationAction() {
-            // Reveal the hidden inline container and shift focus to the textarea
-            const inlineBox = document.getElementById('impl-inline-box');
-            const contextInput = document.getElementById('impl-context-input');
-
-            if (inlineBox && contextInput) {
-                inlineBox.classList.remove('hidden');
-                inlineBox.classList.add('flex');
-                contextInput.focus();
-                contextInput.value = ''; // Reset on open
-            }
-        }
-
-        function cancelImplementationAction() {
-            // Hide the inline box and clean up without doing anything
-            const inlineBox = document.getElementById('impl-inline-box');
-            if (inlineBox) {
-                inlineBox.classList.remove('flex');
-                inlineBox.classList.add('hidden');
-            }
-        }
-
-        function submitImplementationAction() {
-            const inlineBox = document.getElementById('impl-inline-box');
-            const contextInput = document.getElementById('impl-context-input');
-            if (!contextInput) return;
-
-            const extraContext = contextInput.value.trim();
-            let basePrompt = "Generate implementation details and fill out missing logic skeletons.";
-
-            if (extraContext !== "") {
-                basePrompt += `\n\nAdditional User Constraints & Requirements:\n- ${extraContext}`;
-            }
-
-            // Pipe the instruction block to the chat worker stream
-            triggerQuickAction(basePrompt);
-
-            // Hide the input box afterward
-            if (inlineBox) {
-                inlineBox.classList.remove('flex');
-                inlineBox.classList.add('hidden');
-            }
-        }
-
-        function triggerTestsAction() {
-            const inlineBox = document.getElementById('tests-inline-box');
-            const filenameInput = document.getElementById('tests-filename-input');
-
-            if (inlineBox && filenameInput) {
-                inlineBox.classList.remove('hidden');
-                inlineBox.classList.add('flex');
-
-                // Compute base name without extension or just add suffix safely
-                let defaultTestName = 'main_tests.py';
-                if (activeFile) {
-                    if (activeFile.endsWith('.py')) {
-                        defaultTestName = activeFile.replace('.py', '_tests.py');
-                    } else {
-                        defaultTestName = activeFile + '_tests.py';
-                    }
-                }
-
-                filenameInput.value = defaultTestName;
-                filenameInput.focus();
-            }
-        }
-
-        function cancelTestsAction() {
-            const inlineBox = document.getElementById('tests-inline-box');
-            if (inlineBox) {
-                inlineBox.classList.remove('flex');
-                inlineBox.classList.add('hidden');
-            }
-        }
-
-        function submitTestsAction() {
-            const inlineBox = document.getElementById('tests-inline-box');
-            const filenameInput = document.getElementById('tests-filename-input');
-            if (!filenameInput) return;
-
-            const targetTestFile = filenameInput.value.trim();
-            if (targetTestFile === '') return;
-
-            // Hide the input block
-            if (inlineBox) {
-                inlineBox.classList.remove('flex');
-                inlineBox.classList.add('hidden');
-            }
-
-            // Construct a custom request package pointing towards the workspace chat
-            // We send a specialized instruction stating we want to build a secondary file instead.
-            const basePrompt = `Write a comprehensive suite of unit tests using standard library unittest frameworks. CRITICAL: The user wants to save these tests explicitly into a separate test module named "${targetTestFile}". Provide the complete python test code execution logic inside your JSON "updated_code" property field.`;
-
-            // Before firing off the chat message, temporarily attach metadata to your application state
-            // so that when the response comes back, we know it's a test file instantiation
-            window.__pendingTestTargetFile = targetTestFile;
-
-            // Trigger standard AI compilation framework pipeline
-            triggerQuickAction(basePrompt);
-        }
-
-        function acceptAIChanges() {
-            if (pendingAIResponseCode !== null) {
-                // Explicitly sync accepted text back into file cache store
-                files[activeFile] = pendingAIResponseCode;
-
-                // Notify the Flask server backend sandbox through your existing /save endpoint
-                fetch('/save', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ filename: activeFile, code: pendingAIResponseCode })
-                });
-
-                appendTerminalLog('System', `Changes applied successfully to "${activeFile}"`, 'text-emerald-400');
-            }
-            closeDiffBanner();
-        }
-
-        function revertAIChanges() {
-            if (previousCodeBackup !== undefined) {
-                // Restore CodeMirror back to its previous code snapshot
-                codeEditor.setValue(previousCodeBackup);
-                appendTerminalLog('System', `AI modifications to "${activeFile}" discarded.`, 'text-amber-500');
-            }
-            closeDiffBanner();
-        }
-
-        function closeDiffBanner() {
-            // Clear out temp state tracking
-            previousCodeBackup = '';
-            pendingAIResponseCode = null;
-
-            // Toggle container display back out of view
-            const diffBanner = document.getElementById('diff-action-banner');
-            if (diffBanner) {
-                diffBanner.classList.remove('flex');
-                diffBanner.classList.add('hidden');
-            }
-        }
-
-        // Parse flat file system dictionary keys into hierarchical nested tree
-        function buildTree(flatFiles) {
-            const root = { name: 'root', type: 'folder', children: {}, path: '' };
-            Object.keys(flatFiles).forEach(filePath => {
-                if (!filePath) return;
-                
-                const isFolderOnly = filePath.endsWith('/');
-                const cleanPath = isFolderOnly ? filePath.slice(0, -1) : filePath;
-                const parts = cleanPath.split('/');
-                
-                let current = root;
-                let currentPath = '';
-                
-                parts.forEach((part, index) => {
-                    currentPath = currentPath ? currentPath + '/' + part : part;
-                    const isLast = index === parts.length - 1;
-                    
-                    if (isLast && !isFolderOnly) {
-                        current.children[part] = { name: part, type: 'file', path: currentPath };
-                    } else {
-                        if (!current.children[part]) {
-                            current.children[part] = { name: part, type: 'folder', children: {}, path: currentPath };
-                        }
-                        current = current.children[part];
-                    }
-                });
-            });
-            return root;
-        }
-
-        // Load active file code to Editor
-        function loadFile(filename) {
-            activeFile = filename;
-            document.getElementById('current-filename-label').textContent = filename;
-            codeEditor.setValue(files[filename] || '');
-            
-            // Set dynamic language highlighting based on extension
-            if (filename.endsWith('.json')) {
-                codeEditor.setOption('mode', 'application/json');
-            } else if (filename.endsWith('.js')) {
-                codeEditor.setOption('mode', 'javascript');
-            } else {
-                codeEditor.setOption('mode', 'python');
-            }
-            
-            document.getElementById('save-indicator').classList.add('hidden');
-            renderFileList();
-        }
-
-        // Render recursive file system directories
-        function renderFileList() {
-            const listContainer = document.getElementById('file-tree');
-            listContainer.innerHTML = '';
-            
-            const treeRoot = buildTree(files);
-            
-            function populateDOM(node, container, depth = 0) {
-                // Sort categories: folders first, then alphabet files
-                const keys = Object.keys(node.children).sort((a, b) => {
-                    const typeA = node.children[a].type;
-                    const typeB = node.children[b].type;
-                    if (typeA !== typeB) {
-                        return typeA === 'folder' ? -1 : 1;
-                    }
-                    return a.localeCompare(b);
-                });
-
-                keys.forEach(key => {
-                    const child = node.children[key];
-                    const itemEl = document.createElement('div');
-                    itemEl.style.paddingLeft = `${depth * 10}px`;
-                    
-                    if (child.type === 'folder') {
-                        const isExpanded = expandedFolders[child.path] !== false; // default to true
-                        itemEl.className = "group flex items-center justify-between py-1 px-2 rounded hover:bg-[#1e1e2e]/60 text-gray-300 cursor-grab active:cursor-grabbing text-sm select-none transition-all";
-                        
-                        // Drag & Drop event bindings for Folder
-                        itemEl.setAttribute('draggable', 'true');
-                        itemEl.addEventListener('dragstart', (e) => {
-                            e.stopPropagation();
-                            e.dataTransfer.setData('text/plain', child.path);
-                            e.dataTransfer.setData('isFolder', 'true');
-                            e.dataTransfer.effectAllowed = 'move';
-                            itemEl.classList.add('opacity-40');
-                        });
-                        itemEl.addEventListener('dragend', (e) => {
-                            itemEl.classList.remove('opacity-40');
-                        });
-                        itemEl.addEventListener('dragover', (e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            itemEl.classList.add('bg-yellow-500/10', 'ring-1', 'ring-yellow-500/30');
-                        });
-                        itemEl.addEventListener('dragleave', (e) => {
-                            itemEl.classList.remove('bg-yellow-500/10', 'ring-1', 'ring-yellow-500/30');
-                        });
-                        itemEl.addEventListener('drop', (e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            itemEl.classList.remove('bg-yellow-500/10', 'ring-1', 'ring-yellow-500/30');
-                            
-                            const sourcePath = e.dataTransfer.getData('text/plain');
-                            const isFolder = e.dataTransfer.getData('isFolder') === 'true';
-                            
-                            if (sourcePath && sourcePath !== child.path) {
-                                moveItem(sourcePath, child.path, isFolder);
-                            }
-                        });
-
-                        const folderLabel = document.createElement('div');
-                        folderLabel.className = "flex items-center space-x-1.5 truncate flex-1";
-                        const chevronIcon = isExpanded ? 'chevron-down' : 'chevron-right';
-                        folderLabel.innerHTML = `
-                            <i data-lucide="${chevronIcon}" class="w-3.5 h-3.5 text-gray-500"></i>
-                            <i data-lucide="folder" class="w-4 h-4 text-yellow-500 shrink-0"></i>
-                            <span class="truncate font-medium text-gray-300">${child.name}</span>
-                        `;
-                        folderLabel.onclick = () => {
-                            expandedFolders[child.path] = !isExpanded;
-                            renderFileList();
-                        };
-                        itemEl.appendChild(folderLabel);
-
-                        // Actions for Folders
-                        const actionsDiv = document.createElement('div');
-                        actionsDiv.className = "opacity-0 group-hover:opacity-100 flex items-center space-x-1 shrink-0";
-                        
-                        const innerAddFile = document.createElement('button');
-                        innerAddFile.className = "text-gray-400 hover:text-white p-0.5";
-                        innerAddFile.innerHTML = '<i data-lucide="file-plus" class="w-3.5 h-3.5"></i>';
-                        innerAddFile.title = "New File inside folder";
-                        innerAddFile.onclick = (e) => {
-                            e.stopPropagation();
-                            openNewFileModal(child.path);
-                        };
-                        actionsDiv.appendChild(innerAddFile);
-
-                        const deleteFolderBtn = document.createElement('button');
-                        deleteFolderBtn.className = "text-gray-500 hover:text-red-400 p-0.5";
-                        deleteFolderBtn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>';
-                        deleteFolderBtn.title = "Delete entire folder";
-                        deleteFolderBtn.onclick = (e) => {
-                            e.stopPropagation();
-                            deleteVirtualFolder(child.path);
-                        };
-                        actionsDiv.appendChild(deleteFolderBtn);
-                        
-                        itemEl.appendChild(actionsDiv);
-                        container.appendChild(itemEl);
-
-                        // Recursively populate children
-                        if (isExpanded) {
-                            const subContainer = document.createElement('div');
-                            populateDOM(child, subContainer, depth + 1);
-                            container.appendChild(subContainer);
-                        }
-                    } else {
-                        const isSelected = child.path === activeFile;
-                        itemEl.className = `group flex items-center justify-between py-1 px-2 rounded cursor-grab active:cursor-grabbing transition text-sm select-none ${
-                            isSelected 
-                                ? 'bg-[#2d2e3f] text-white font-medium border-l-2 border-yellow-500' 
-                                : 'text-gray-400 hover:bg-[#1e1e2e]/50 hover:text-gray-200'
-                        }`;
-                        
-                        // Drag & Drop event bindings for File
-                        itemEl.setAttribute('draggable', 'true');
-                        itemEl.addEventListener('dragstart', (e) => {
-                            e.stopPropagation();
-                            e.dataTransfer.setData('text/plain', child.path);
-                            e.dataTransfer.setData('isFolder', 'false');
-                            e.dataTransfer.effectAllowed = 'move';
-                            itemEl.classList.add('opacity-40');
-                        });
-                        itemEl.addEventListener('dragend', () => {
-                            itemEl.classList.remove('opacity-40');
-                        });
-
-                        const fileLabel = document.createElement('div');
-                        fileLabel.className = "flex items-center space-x-2 truncate flex-1 py-0.5";
-                        
-                        let iconName = 'file';
-                        if (child.name.endsWith('.py')) iconName = 'code-2';
-                        else if (child.name.endsWith('.json')) iconName = 'braces';
-                        else if (child.name.endsWith('.js')) iconName = 'file-json';
-
-                        fileLabel.innerHTML = `
-                            <i data-lucide="${iconName}" class="w-3.5 h-3.5 text-blue-400 shrink-0"></i>
-                            <span class="truncate">${child.name}</span>
-                        `;
-                        fileLabel.onclick = () => {
-                            files[activeFile] = codeEditor.getValue();
-                            loadFile(child.path);
-                        };
-                        itemEl.appendChild(fileLabel);
-
-                        // Delete Single File Action
-                        if (child.path !== 'main.py') {
-                            const actionsDiv = document.createElement('div');
-                            actionsDiv.className = 'opacity-0 group-hover:opacity-100 flex items-center space-x-1 transition shrink-0';
-
-                            // NEW: Rename Button
-                            const renameBtn = document.createElement('button');
-                            renameBtn.className = 'text-gray-500 hover:text-yellow-400 p-0.5 transition';
-                            renameBtn.innerHTML = '<i data-lucide="edit-2" class="w-3.5 h-3.5"></i>';
-                            renameBtn.title = "Rename file";
-                            renameBtn.onclick = (e) => {
-                                e.stopPropagation();
-                                const newName = prompt(`Rename "${child.name}" to:`, child.name);
-                                if (newName && newName.trim() !== '' && newName !== child.name) {
-                                    // Reconstruct path relative to folder depth if applicable
-                                    const pathSegments = child.path.split('/');
-                                    pathSegments[pathSegments.length - 1] = newName.trim();
-                                    const newPath = pathSegments.join('/');
-
-                                    renameVirtualFile(child.path, newPath);
-                                }
-                            };
-                            actionsDiv.appendChild(renameBtn);
-
-                            // Existing Delete Button
-                            const deleteBtn = document.createElement('button');
-                            deleteBtn.className = 'text-gray-500 hover:text-red-400 p-0.5 transition';
-                            deleteBtn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>';
-                            deleteBtn.title = "Delete file";
-                            deleteBtn.onclick = (e) => {
-                                e.stopPropagation();
-                                deleteVirtualFile(child.path);
-                            };
-                            actionsDiv.appendChild(deleteBtn);
-
-                            itemEl.appendChild(actionsDiv);
-                        }
-                        container.appendChild(itemEl);
-                    }
-                });
-            }
-
-            populateDOM(treeRoot, listContainer);
-            lucide.createIcons();
-        }
-
-        // Send API request to move any file/folder in workspace
-        function moveItem(source, targetFolder, isFolder) {
-            fetch('/move-item', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    source: source,
-                    target_folder: targetFolder,
-                    is_folder: isFolder
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    if (isFolder) {
-                        const sourcePrefix = source.endsWith('/') ? source : source + '/';
-                        const targetPrefix = targetFolder ? (targetFolder.endsWith('/') ? targetFolder : targetFolder + '/') : '';
-                        const folderName = source.split('/').pop();
-                        const newPrefix = targetPrefix + folderName + '/';
-
-                        const updatedFiles = {};
-                        Object.keys(files).forEach(key => {
-                            if (key === source || key === source + '/') {
-                                updatedFiles[newPrefix] = files[key];
-                            } else if (key.startsWith(sourcePrefix)) {
-                                const newKey = key.replace(sourcePrefix, newPrefix);
-                                updatedFiles[newKey] = files[key];
-                            } else {
-                                updatedFiles[key] = files[key];
-                            }
-                        });
-                        files = updatedFiles;
-
-                        if (activeFile.startsWith(sourcePrefix)) {
-                            activeFile = activeFile.replace(sourcePrefix, newPrefix);
-                        }
-                    } else {
-                        const fileContent = files[source];
-                        delete files[source];
-                        
-                        const filename = source.split('/').pop();
-                        const newPath = targetFolder ? `${targetFolder}/${filename}` : filename;
-                        files[newPath] = fileContent;
-
-                        if (activeFile === source) {
-                            activeFile = newPath;
-                        }
-                    }
-                    
-                    loadFile(activeFile);
-                    appendTerminalLog('System', `Moved "${source}" into "${targetFolder || 'Root'}"`, 'text-emerald-400');
-                } else {
-                    appendTerminalLog('System', `Move failed: ${data.error}`, 'text-red-400');
-                }
-            })
-            .catch(err => {
-                appendTerminalLog('Stderr', err.toString(), 'text-red-500');
-            });
-        }
-
-        // Delete File
-        function deleteVirtualFile(filename) {
-            fetch('/delete-file', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ filename: filename })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    delete files[filename];
-                    if (activeFile === filename) {
-                        loadFile('main.py');
-                    } else {
-                        renderFileList();
-                    }
-                    appendTerminalLog(`System`, `Deleted file: ${filename}`, 'text-amber-500');
-                }
-            });
-        }
-
-        function renameVirtualFile(oldFilename, newFilename) {
-            fetch('/rename-file', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ old_filename: oldFilename, new_filename: newFilename })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    // Update frontend state memory cache
-                    files[newFilename] = files[oldFilename];
-                    delete files[oldFilename];
-
-                    // If we are currently editing the renamed file, reset active view
-                    if (activeFile === oldFilename) {
-                        activeFile = newFilename;
-                    }
-                    loadFile(activeFile);
-                    appendTerminalLog('System', `Renamed "${oldFilename}" to "${newFilename}"`, 'text-emerald-400');
-                } else {
-                    alert(`Rename failed: ${data.error}`);
-                }
-            })
-            .catch(err => appendTerminalLog('Stderr', err.toString(), 'text-red-500'));
-        }
-
-        // Delete Folder (Removes directory recursively)
-        function deleteVirtualFolder(folderPath) {
-            const proceed = confirm(`Are you sure you want to delete folder "${folderPath}" and all its contents?`);
-            if (!proceed) return;
-
-            fetch('/delete-folder', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ folder_path: folderPath })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    // Update frontend state cache
-                    Object.keys(files).forEach(key => {
-                        if (key === folderPath + '/' || key.startsWith(folderPath + '/')) {
-                            delete files[key];
-                        }
-                    });
-                    
-                    if (activeFile.startsWith(folderPath + '/')) {
-                        loadFile('main.py');
-                    } else {
-                        renderFileList();
-                    }
-                    appendTerminalLog(`System`, `Deleted folder and contents of: "${folderPath}"`, 'text-red-400');
-                }
-            });
-        }
-
-        // Output formatting to Simulator terminal
-        function appendTerminalLog(source, msg, classList = "text-gray-300") {
-            const terminal = document.getElementById('terminal-output');
-            const div = document.createElement('div');
-            
-            const timestamp = new Date().toLocaleTimeString();
-            div.className = `border-l-2 pl-2 my-1 ${classList}`;
-            
-            if (source === 'System') {
-                div.innerHTML = `<span class="text-gray-500">[${timestamp}]</span> <strong class="text-blue-400">SYS:</strong> ${msg}`;
-            } else if (source === 'Stdout') {
-                div.innerHTML = `<span class="text-gray-500">[${timestamp}]</span> ${msg}`;
-            } else if (source === 'Stderr') {
-                div.innerHTML = `<span class="text-gray-500">[${timestamp}]</span> <strong class="text-red-400">ERR:</strong> <pre class="mt-1 whitespace-pre-wrap font-mono">${msg}</pre>`;
-            }
-            
-            terminal.appendChild(div);
-            terminal.scrollTop = terminal.scrollHeight;
-        }
-
-        // Sync local edit changes back to state object
-        codeEditor.on('change', () => {
-            const currentVal = codeEditor.getValue();
-            if (currentVal !== files[activeFile]) {
-                document.getElementById('save-indicator').classList.remove('hidden');
-            }
-        });
-
-        // Run Code Button Action
-        document.getElementById('run-btn').addEventListener('click', () => {
-            const runButton = document.getElementById('run-btn');
-            const code = codeEditor.getValue();
-            
-            files[activeFile] = code;
-
-            runButton.disabled = true;
-            runButton.classList.add('opacity-75');
-            document.getElementById('exec-status').textContent = "Executing...";
-            document.getElementById('exec-status').className = "text-xs text-yellow-500 animate-pulse";
-
-            appendTerminalLog('System', `Running program entry point: ${activeFile}...`, 'text-blue-400');
-
-            fetch('/run', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    filename: activeFile,
-                    code: code
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.stdout && data.stdout.trim() !== '') {
-                    // FIX: Split by actual regex newline characters instead of escaped strings
-                    const lines = data.stdout.split(/\r?\n/);
-                    lines.forEach(line => {
-                        // Only log non-empty lines, or allow empty lines to pass through cleanly
-                        appendTerminalLog('Stdout', line);
-                    });
-                }
-
-                if (data.stderr && data.stderr.trim() !== '') {
-                    appendTerminalLog('Stderr', data.stderr, 'text-red-400 border-red-500');
-                }
-
-                if (!data.stdout && !data.stderr) {
-                    appendTerminalLog('System', "Program exited with code 0 (no output).", "text-gray-400");
-                }
-            })
-            .catch(err => {
-                appendTerminalLog('Stderr', err.toString(), 'text-red-500');
-            })
-            .finally(() => {
-                runButton.disabled = false;
-                runButton.classList.remove('opacity-75');
-                document.getElementById('exec-status').textContent = "Idle";
-                document.getElementById('exec-status').className = "text-xs text-gray-500";
-            });
-        });
-
-        // Manual Save Action
-        function saveFile() {
-            const code = codeEditor.getValue();
-            files[activeFile] = code;
-            
-            fetch('/save', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    filename: activeFile,
-                    code: code
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    document.getElementById('save-indicator').classList.add('hidden');
-                    appendTerminalLog('System', `Saved virtual filesystem: "${activeFile}"`, 'text-emerald-400');
-                }
-            });
-        }
-        document.getElementById('save-file-btn').addEventListener('click', saveFile);
-
-        // Download Action
-        document.getElementById('download-file-btn').addEventListener('click', () => {
-            const code = codeEditor.getValue();
-            const blob = new Blob([code], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = activeFile.split('/').pop();
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            appendTerminalLog('System', `Local file download triggered for ${activeFile}.`, 'text-gray-400');
-        });
-
-        // Clear Console Button
-        document.getElementById('clear-console-btn').addEventListener('click', () => {
-            document.getElementById('terminal-output').innerHTML = '<div class="text-gray-500 italic">Console cleared.</div>';
-        });
-
-        // Theme Toggle Handler
-        document.getElementById('theme-selector').addEventListener('change', (e) => {
-            codeEditor.setOption('theme', e.target.value);
-        });
-
-        // --- FILE CREATION HANDLERS ---
-        const fileModal = document.getElementById('new-file-modal');
-        
-        function openNewFileModal(parentFolder = '') {
-            document.getElementById('file-parent-path').value = parentFolder ? parentFolder + '/' : '';
-            fileModal.classList.remove('hidden');
-            fileModal.classList.add('flex');
-            document.getElementById('new-filename-input').focus();
-        }
-
-        document.getElementById('new-file-btn').addEventListener('click', () => {
-            openNewFileModal('');
-        });
-
-        document.getElementById('file-modal-cancel').addEventListener('click', () => {
-            fileModal.classList.add('hidden');
-            fileModal.classList.remove('flex');
-            document.getElementById('new-filename-input').value = '';
-        });
-
-        document.getElementById('file-modal-create').addEventListener('click', () => {
-            const prefix = document.getElementById('file-parent-path').value;
-            const filename = document.getElementById('new-filename-input').value.trim();
-            if (!filename) return;
-
-            const fullPath = prefix + filename;
-            const defaultCode = filename.endsWith('.py') ? '# New Python script\\n' : '';
-
-            fetch('/save', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    filename: fullPath,
-                    code: defaultCode
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    files[fullPath] = defaultCode;
-                    fileModal.classList.add('hidden');
-                    fileModal.classList.remove('flex');
-                    document.getElementById('new-filename-input').value = '';
-                    loadFile(fullPath);
-                    appendTerminalLog('System', `Created virtual file: ${fullPath}`, 'text-emerald-400');
-                } else {
-                    alert('Error creating file.');
-                }
-            });
-        });
-
-        // --- FOLDER CREATION HANDLERS ---
-        const folderModal = document.getElementById('new-folder-modal');
-        
-        document.getElementById('new-folder-btn').addEventListener('click', () => {
-            folderModal.classList.remove('hidden');
-            folderModal.classList.add('flex');
-            document.getElementById('new-folder-input').focus();
-        });
-
-        document.getElementById('folder-modal-cancel').addEventListener('click', () => {
-            folderModal.classList.add('hidden');
-            folderModal.classList.remove('flex');
-            document.getElementById('new-folder-input').value = '';
-        });
-
-        document.getElementById('folder-modal-create').addEventListener('click', () => {
-            let folderPath = document.getElementById('new-folder-input').value.trim();
-            if (!folderPath) return;
-
-            if (!folderPath.endsWith('/')) {
-                folderPath += '/';
-            }
-
-            fetch('/save', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    filename: folderPath,
-                    code: ''
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    files[folderPath] = '';
-                    folderModal.classList.add('hidden');
-                    folderModal.classList.remove('flex');
-                    document.getElementById('new-folder-input').value = '';
-                    renderFileList();
-                    appendTerminalLog('System', `Created virtual folder: ${folderPath}`, 'text-emerald-400');
-                }
-            });
-        });
-
-        // --- FILE UPLOADER HANDLERS ---
-        const localUploader = document.getElementById('local-file-uploader');
-        
-        document.getElementById('upload-btn').addEventListener('click', () => {
-            localUploader.click();
-        });
-
-        localUploader.addEventListener('change', (e) => {
-            const selectedFiles = e.target.files;
-            if (!selectedFiles.length) return;
-
-            Array.from(selectedFiles).forEach(fileObj => {
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const content = evt.target.result;
-                    const pathName = fileObj.name;
-
-                    fetch('/save', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            filename: pathName,
-                            code: content
-                        })
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.success) {
-                            files[pathName] = content;
-                            loadFile(pathName);
-                            appendTerminalLog('System', `Uploaded local workspace file: ${pathName}`, 'text-emerald-400');
-                        }
-                    });
-                };
-                reader.readAsText(fileObj);
-            });
-            localUploader.value = '';
-        });
-
-        // --- ENTIRE WORKSPACE IMPORT (FOLDER UPLOADER) ---
-        const folderUploader = document.getElementById('workspace-folder-uploader');
-        
-        document.getElementById('import-workspace-btn').addEventListener('click', () => {
-            const confirmImport = confirm("Are you sure you want to import a new workspace folder? This will completely REPLACE all current virtual files and folders.");
-            if (confirmImport) {
-                folderUploader.click();
-            }
-        });
-
-        document.getElementById('download-workspace-btn').addEventListener('click', () => {
-            appendTerminalLog('System', 'Packaging project files into a ZIP archive...', 'text-amber-400');
-
-            window.location.href = '/download-workspace';
-        });
-
-        folderUploader.addEventListener('change', async (e) => {
-            const selectedFiles = e.target.files;
-            if (!selectedFiles.length) return;
-
-            appendTerminalLog('System', `Reading workspace folder with ${selectedFiles.length} items...`, 'text-yellow-500 animate-pulse');
-
-            const importedWorkspace = {};
-            
-            // Filter and process folder uploads
-            const readPromises = Array.from(selectedFiles).map(file => {
-                return new Promise((resolve) => {
-                    // Extract directory segments to inspect if any folder begins with a '.'
-                    const pathSegments = file.webkitRelativePath.split('/');
-                    const folders = pathSegments.slice(0, -1);
-                    const hasDotFolder = folders.some(segment => segment.startsWith('.'));
-
-                    const lowerName = file.name.toLowerCase();
-                    const isSystemFile = file.name === '.DS_Store' || 
-                                         file.webkitRelativePath.includes('__pycache__') ||
-                                         hasDotFolder ||
-                                         lowerName.endsWith('.pyc') ||
-                                         lowerName.endsWith('.png') ||
-                                         lowerName.endsWith('.jpg') ||
-                                         lowerName.endsWith('.ico');
-                    
-                    if (isSystemFile) {
-                        resolve();
-                        return;
-                    }
-
-                    const reader = new FileReader();
-                    reader.onload = function(evt) {
-                        let relativePath = file.webkitRelativePath;
-                        
-                        // Strip the top-level parent folder name to mount directly to virtual workspace root
-                        const pathSegments = relativePath.split('/');
-                        if (pathSegments.length > 1) {
-                            pathSegments.shift();
-                            relativePath = pathSegments.join('/');
-                        }
-
-                        importedWorkspace[relativePath] = evt.target.result;
-                        resolve();
-                    };
-                    reader.onerror = () => resolve(); // Safely skip error files
-                    reader.readAsText(file);
-                });
-            });
-
-            await Promise.all(readPromises);
-
-            // POST new files structure to Flask
-            fetch('/import-workspace', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ files: importedWorkspace })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    files = data.files;
-                    
-                    // Prioritize finding a sensible file to select in CodeMirror
-                    const fileKeys = Object.keys(files);
-                    let fileToLoad = 'main.py';
-                    if (!files[fileToLoad]) {
-                        const pyFile = fileKeys.find(k => k.endsWith('.py') && !k.endsWith('/'));
-                        const txtFile = fileKeys.find(k => !k.endsWith('/'));
-                        fileToLoad = pyFile || txtFile || fileKeys[0];
-                    }
-                    
-                    loadFile(fileToLoad);
-                    appendTerminalLog('System', `Import complete. Installed ${fileKeys.length} items into active sandbox.`, 'text-emerald-400 font-bold');
-                } else {
-                    appendTerminalLog('System', `Error during folder replacement: ${data.error}`, 'text-red-400');
-                }
-            })
-            .catch(err => {
-                appendTerminalLog('Stderr', err.toString(), 'text-red-500');
-            })
-            .finally(() => {
-                folderUploader.value = ''; // Reset input target
-            });
-        });
-
-        // --- GLOBAL ROOT-LEVEL DROP ZONE ---
-        const fileTreeContainer = document.getElementById('file-tree');
-        
-        fileTreeContainer.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            fileTreeContainer.classList.add('bg-white/[0.02]', 'ring-1', 'ring-yellow-500/20');
-        });
-
-        fileTreeContainer.addEventListener('dragleave', () => {
-            fileTreeContainer.classList.remove('bg-white/[0.02]', 'ring-1', 'ring-yellow-500/20');
-        });
-
-        fileTreeContainer.addEventListener('drop', (e) => {
-            e.preventDefault();
-            fileTreeContainer.classList.remove('bg-white/[0.02]', 'ring-1', 'ring-yellow-500/20');
-            
-            const sourcePath = e.dataTransfer.getData('text/plain');
-            const isFolder = e.dataTransfer.getData('isFolder') === 'true';
-            
-            if (sourcePath) {
-                moveItem(sourcePath, '', isFolder);
-            }
-        });
-
-        // Handle Cmd+S or Ctrl+S saving within browser inside Editor
-        window.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-                e.preventDefault();
-                saveFile();
-            }
-        });
-
-        // Initialize App UI with the default template script
-        loadFile('main.py');
+        window.virtualFiles = {{ virtual_files | tojson | safe }};
     </script>
+
+    <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@ import os
 import sys
 import io
 import tempfile
+import types
 import shutil
 import traceback
 import compileall
@@ -57,16 +58,28 @@ def execute_workspace_code(filename, code, virtual_files):
             "__file__": target_file_path
         }
 
+        mock_main = types.ModuleType('__main__')
+        for key, val in local_env.items():
+            setattr(mock_main, key, val)
+
+        old_main = sys.modules.get('__main__')
+        sys.modules['__main__'] = mock_main
+
         try:
             with open(target_file_path, "r", encoding="utf-8") as f:
                 file_content = f.read()
             compiled_code = compile(file_content, target_file_path, 'exec')
-            exec(compiled_code, local_env, local_env)
+            exec(compiled_code, mock_main.__dict__, mock_main.__dict__)
         except SystemExit:
             pass
         except Exception:
             traceback.print_exc(file=stderr_capture)
         finally:
+            if old_main:
+                sys.modules['__main__'] = old_main
+            else:
+                sys.modules.pop('__main__', None)
+
             sys.stdout = sys.__stdout__
             sys.stderr = sys.__stderr__
             sys.argv = old_argv
